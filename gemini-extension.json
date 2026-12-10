@@ -1,0 +1,10 @@
+{
+  "name": "2pr",
+  "version": "1.0.0",
+  "description": "Draft LinkedIn posts in your own voice, schedule and publish them, reply to comments, and read your analytics through 2pr.io.",
+  "mcpServers": {
+    "2pr": {
+      "httpUrl": "https://2pr.io/api/mcp"
+    }
+  }
+}
