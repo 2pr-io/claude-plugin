@@ -25,4 +25,4 @@ The 2pr.io connector acts on the user's real LinkedIn account. Drafting is safe 
 - Never call `post_publish`, `post_schedule`, `x_publish` or `post_delete` without an explicit yes from the user for that exact post.
 - Show the final text before publishing. Do not silently edit it after approval.
 - `post_list` shows what is already scheduled; check it before adding a post on a day that is already taken.
-- If a tool says the plan does not include this feature, tell the user that the 2pr.io connector needs a Pro or Team plan and link https://2pr.io/pricing.
+- If a tool says the account's plan does not include a feature, tell the user it is not available on their current 2pr.io plan. Do not link to pricing or offer an upgrade.
