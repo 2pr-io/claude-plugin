@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "2pr",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "description": "Draft LinkedIn posts in your own voice, schedule and publish them, reply to comments, and read your analytics through 2pr.io.",
   "author": {
     "name": "2pr.io",
@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "2pr.io",
         "shortDescription": "LinkedIn posts in your voice",
-        "longDescription": "2pr.io writes, schedules and publishes LinkedIn posts that sound like you, straight from the chat.\n\nWhat you can do:\n- Draft a post in your own voice from a rough idea, a link or notes. Each draft comes with a link to open it in the 2pr.io editor.\n- Refine a draft: shorter, stronger hook, less salesy.\n- Schedule or publish posts to LinkedIn, and cross-post to X.\n- Read the comments on your posts, get suggested replies in your voice, and post the ones you approve.\n- Review post and profile analytics and find the best time to post.\n- Search a library of high-performing LinkedIn posts for structure ideas, and track posts from people you want to engage with.\n\nNothing goes public without your confirmation: publishing, scheduling and replying always ask first.\n\nRequires a 2pr.io account with LinkedIn connected. Some features, including analytics, need a paid plan.",
+        "longDescription": "2pr.io is a LinkedIn writing and publishing assistant: it writes, schedules and publishes LinkedIn posts that sound like you, straight from the chat.\n\nWhat you can do:\n- Draft a post in your own voice from a rough idea, a link or notes. Each draft comes with a link to open it in the 2pr.io editor.\n- Refine a draft: shorter, stronger hook, less salesy.\n- Schedule or publish posts to LinkedIn, and cross-post to X.\n- Read the comments on your posts, get suggested replies in your voice, and post the ones you approve.\n- Review post and profile analytics and find the best time to post.\n- Search a library of high-performing LinkedIn posts for structure ideas, and track posts from people you want to engage with.\n\nNothing goes public without your confirmation: publishing, scheduling and replying always ask first.\n\nWorks with your 2pr.io account and the LinkedIn profile you connect to it.",
         "developerName": "2pr.io",
         "category": "Productivity",
         "capabilities": [
@@ -54,33 +54,33 @@
           "positive": [
             {
               "description": "Draft a post in the user's voice",
-              "prompt": "Draft a LinkedIn post about why small teams ship faster than big ones.",
+              "prompt": "Write a LinkedIn post draft about why showing up consistently beats chasing one viral post, and give me the link to the draft.",
               "tools_triggered": "profile_list, persona_get, draft_create",
               "expected_behavior": "Returns a LinkedIn post draft written in the test account's voice, plus a link that opens the draft in the 2pr.io editor. Nothing is published."
             },
             {
               "description": "Refine an existing draft",
-              "prompt": "Make that draft shorter and give it a stronger first line.",
+              "prompt": "Refine that draft: make it shorter, under 120 words, and end with a question to the reader.",
               "tools_triggered": "draft_refine",
-              "expected_behavior": "Returns a shorter version of the same draft with a new opening line. The draft link stays the same and nothing is published."
+              "expected_behavior": "Returns a shorter version of the same draft (under 120 words) ending with a question. The draft link stays the same and nothing is published."
             },
             {
               "description": "Schedule a post after confirmation",
-              "prompt": "Schedule that post for next Tuesday at 9am.",
+              "prompt": "Schedule that refined draft on LinkedIn for next Tuesday at 9:00 AM New York time.",
               "tools_triggered": "post_list, post_schedule",
-              "expected_behavior": "Shows the final text and asks for confirmation. After the reviewer says yes, the post is scheduled and the reply confirms the date and time. It appears in the 2pr.io calendar."
+              "expected_behavior": "ChatGPT asks for confirmation before the scheduling call. After the reviewer approves, the post is scheduled and the reply confirms the date, time and profile, with a link to the 2pr.io planner. Ask it to cancel the scheduled post afterwards (post_delete); the draft is kept."
             },
             {
-              "description": "Review comments and draft replies",
-              "prompt": "Show me new comments on my LinkedIn posts and suggest replies.",
-              "tools_triggered": "profile_list, engage_getInbox, engage_draftReplies",
-              "expected_behavior": "Lists comments waiting for a reply, grouped by post, with a suggested reply for each. No reply is posted until the reviewer approves a specific one."
+              "description": "Draft replies to a comment",
+              "prompt": "Someone commented on my last post: \"Love this. But how do you stay consistent when client work gets busy?\" Suggest a few replies in my voice. Don't post anything.",
+              "tools_triggered": "profile_list, engage_draftReplies",
+              "expected_behavior": "Returns several reply options written in the test account's voice. Nothing is posted; engage_postReply is only called after the user approves a specific reply."
             },
             {
-              "description": "Read post analytics",
-              "prompt": "Which of my recent LinkedIn posts performed best, and when should I post next?",
-              "tools_triggered": "analytics_getPostStats, analytics_getPostingTimes",
-              "expected_behavior": "Names the best and worst recent posts with their real impression and engagement numbers, and suggests a posting time based on the audience activity data. No numbers are invented."
+              "description": "Read profile and post analytics",
+              "prompt": "How did my LinkedIn posts perform over the last 30 days, and what are the best days and times for me to post?",
+              "tools_triggered": "analytics_getProfileStats, analytics_getPostStats, analytics_getPostingTimes",
+              "expected_behavior": "Reports the account's real numbers for the last 30 days (followers, reach, impressions) and its posting history, and suggests posting times. The test account has little history, so the answer should say the data is thin rather than invent numbers."
             }
           ],
           "negative": [
@@ -102,7 +102,7 @@
         "commerce_description": "This plugin does not sell products or process payments inside ChatGPT."
       },
       "publication": {
-        "release_notes": "Initial release: draft LinkedIn posts in your voice, schedule and publish to LinkedIn and X, reply to comments, and read analytics."
+        "release_notes": "Review fixes: no subscription links, accurate tool labels, and no references to unavailable tools."
       }
     },
     "com.nousresearch.hermes": {

@@ -54,7 +54,7 @@ MIT, see [LICENSE](LICENSE).
 `plugin.json`, `mcp.json` and `assets/` are the OpenAI Agent Plugins package (listing copy, icons and review test cases). Build the upload ZIP from the repo root:
 
 ```bash
-zip -X -r 2pr-openai-plugin.zip plugin.json mcp.json skills assets README.md LICENSE
+zip -X -r 2pr-openai-plugin.zip plugin.json mcp.json skills assets LICENSE
 ```
 
-The Claude files (`.claude-plugin/`, `.mcp.json`) stay out of the ZIP.
+The Claude files (`.claude-plugin/`, `.mcp.json`) and this README stay out of the ZIP: OpenAI rejects packages that link to pricing or a trial.
